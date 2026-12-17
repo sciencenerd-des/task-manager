@@ -42,7 +42,7 @@ npx convex env set OPENAI_API_KEY sk-...
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 22.11+
 - npm or yarn
 - Convex account (https://convex.dev)
 - WorkOS account (https://workos.com)
@@ -127,7 +127,7 @@ Visit http://localhost:3000
 │   └── dashboard.ts       # Dashboard aggregations
 ├── lib/                   # Utilities
 ├── providers/             # React context providers
-└── middleware.ts          # Auth middleware
+└── proxy.ts               # WorkOS authentication proxy
 ```
 
 ## Deployment
@@ -178,7 +178,7 @@ npx convex deploy
 ## Continuous integration
 
 CI (`.github/workflows/ci.yml`) runs **lint + unit tests on every push** with no
-secrets required. The Convex **typecheck/build/deploy** jobs are opt-in, because
+secrets required. Pull requests never run Convex codegen or deployment. The Convex **typecheck/build/deploy** jobs are opt-in, because
 they push functions to your Convex deployment and therefore need it fully
 configured. To enable them:
 

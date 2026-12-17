@@ -6,7 +6,6 @@ import { Id, Doc } from "@/convex/_generated/dataModel";
 import {
   DndContext,
   DragEndEvent,
-  DragOverEvent,
   DragOverlay,
   DragStartEvent,
   PointerSensor,
@@ -57,10 +56,6 @@ export function KanbanBoard({ projectId }: KanbanBoardProps) {
     if (task) {
       setActiveTask(task);
     }
-  };
-
-  const handleDragOver = (_event: DragOverEvent) => {
-    // Handle drag over if needed for visual feedback
   };
 
   const handleDragEnd = async (event: DragEndEvent) => {
@@ -136,7 +131,6 @@ export function KanbanBoard({ projectId }: KanbanBoardProps) {
         sensors={sensors}
         collisionDetection={closestCorners}
         onDragStart={handleDragStart}
-        onDragOver={handleDragOver}
         onDragEnd={handleDragEnd}
       >
         <div className="flex gap-4 overflow-x-auto pb-4">

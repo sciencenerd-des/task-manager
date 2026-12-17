@@ -22,7 +22,7 @@ export const list = query({
       return [];
     }
 
-    let projectsQuery = ctx.db
+    const projectsQuery = ctx.db
       .query("projects")
       .withIndex("by_user", (q) => q.eq("userId", user._id));
 

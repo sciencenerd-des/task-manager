@@ -119,18 +119,13 @@ export function ListView({ projectId }: ListViewProps) {
     }
   };
 
-  const SortHeader = ({
-    field,
-    children,
-  }: {
-    field: SortField;
-    children: React.ReactNode;
-  }) => (
+  const sortHeader = (field: SortField, label: string) => (
     <button
+      type="button"
       onClick={() => handleSort(field)}
       className="flex items-center gap-1 hover:text-foreground transition-colors"
     >
-      {children}
+      {label}
       {sortField === field && (
         <ChevronDown
           className={cn(
@@ -147,10 +142,10 @@ export function ListView({ projectId }: ListViewProps) {
       <div className="border rounded-lg overflow-hidden">
         {/* Header */}
         <div className="grid grid-cols-[1fr_120px_100px_120px_40px] gap-4 px-4 py-3 bg-muted/50 border-b text-sm font-medium text-muted-foreground">
-          <SortHeader field="title">Title</SortHeader>
-          <SortHeader field="status">Status</SortHeader>
-          <SortHeader field="priority">Priority</SortHeader>
-          <SortHeader field="dueDate">Due Date</SortHeader>
+          {sortHeader("title", "Title")}
+          {sortHeader("status", "Status")}
+          {sortHeader("priority", "Priority")}
+          {sortHeader("dueDate", "Due Date")}
           <span />
         </div>
 
